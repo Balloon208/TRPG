@@ -192,6 +192,7 @@ bool Login(Player* p)
         }
 
     }
+    return false; // 위 while 은 return 으로만 빠져나간다. GCC -O2 에서 함수 끝에 값 없이 닿는 미정의 동작을 막는다.
 }
 
 void Save(Player* p)
@@ -1452,6 +1453,7 @@ bool selectitem(Player* p)
             }
         }
     }
+    return false; // 위 while 은 return 으로만 빠져나간다. GCC -O2 에서 함수 끝에 값 없이 닿는 미정의 동작을 막는다.
 }
 #pragma endregion
 
@@ -1675,6 +1677,10 @@ void armorforge(Player* p, bool visit)
 #pragma region main
 int main()
 {
+    // 문자열은 CP949 로 컴파일되고(-fexec-charset=CP949) 저장 파일도 CP949 다.
+    // 콘솔이 UTF-8(65001)로 열려도(VS Code 터미널 등) 한글이 깨지지 않게 콘솔 코드 페이지를 949 로 맞춘다.
+    SetConsoleOutputCP(949);
+    SetConsoleCP(949);
     srand(GetTickCount());
     Player p;
     int restart = Login(&p);
