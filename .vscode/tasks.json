@@ -1,0 +1,24 @@
+{
+    // 빌드 옵션은 build.ps1 한 곳에만 있다. 여기서는 그 스크립트를 부르기만 한다.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "TRPG: 디버그 빌드",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\build.ps1", "debug"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$gcc",
+            "group": "build"
+        },
+        {
+            "label": "TRPG: 실행 파일 만들기 (release)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\build.ps1", "release"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$gcc",
+            "group": { "kind": "build", "isDefault": true }
+        }
+    ]
+}

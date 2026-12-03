@@ -1,0 +1,12 @@
+# 빌드 결과물 (build.ps1)
+build/
+dist/
+
+# 예전 Visual Studio 찌꺼기가 다시 들어오지 않게
+.vs/
+Debug/
+x64/
+*.exe
+*.obj
+*.pdb
+*.ilk

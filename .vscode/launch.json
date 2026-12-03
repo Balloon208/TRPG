@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // F5: 디버그 빌드 후 gdb 로 실행한다. 게임이 .\Save\ 를 쓰므로 작업 폴더는 저장소 루트.
+            // 방향키 입력(getch) · 색(SetConsoleTextAttribute)을 쓰는 콘솔 게임이라 별도 콘솔 창에서 띄운다.
+            "name": "TRPG 디버그 (gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/TRPG.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "preLaunchTask": "TRPG: 디버그 빌드",
+            "setupCommands": [
+                {
+                    "description": "gdb pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
