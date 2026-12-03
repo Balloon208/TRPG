@@ -37,14 +37,21 @@ void death(Player* p);
 
 bool Login(Player* p)
 {
-    int n;
+    int n = 0; // 저장 파일이 없으면 신규 가입으로 본다
     string name;
 
     FILE* fp;
 
+    // 게임은 실행한 위치의 Save 폴더를 쓴다. 폴더가 없으면(예: build\debug\TRPG.exe 를 더블클릭) fopen 이 NULL 을 돌려
+    // 신규 가입 뒤 저장할 때 튕기므로, 없으면 만든다. 이미 있으면 아무 일도 하지 않는다.
+    CreateDirectoryA("Save", NULL);
+
     fp = fopen("./Save/playerinfom.txt", "r");
-    fscanf(fp, "register:%d", &n);
-    fclose(fp);
+    if (fp != NULL)
+    {
+        fscanf(fp, "register:%d", &n);
+        fclose(fp);
+    }
 
     if (n != 2)
     {

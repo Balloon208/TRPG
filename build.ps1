@@ -46,7 +46,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($Mode -eq 'release') {
-    # 게임은 실행한 위치의 .\Save\ 를 읽고 쓰며, 없으면 시작하자마자 멈춘다. 그래서 exe 옆에 함께 둔다.
+    # 게임은 실행한 위치의 .\Save\ 를 읽고 쓴다(없으면 게임이 새로 만들고 신규 가입부터). 저장소의 Save 를 exe 옆에 함께 둔다.
     # 이미 있으면 덮지 않는다(dist 에서 하던 게임 진행을 다시 빌드할 때 지우지 않기 위해).
     if (-not (Test-Path 'dist\Save')) {
         Copy-Item -Recurse -Path 'Save' -Destination 'dist\Save' -ErrorAction Stop
